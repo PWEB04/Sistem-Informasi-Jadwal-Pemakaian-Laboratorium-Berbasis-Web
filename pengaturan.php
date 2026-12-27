@@ -31,7 +31,7 @@ awal("Pengaturan");
 <h2>Pengaturan</h2>
 <?php if ($pesan): ?><p class="err"><?= e($pesan) ?></p><?php endif; ?>
 <form method="post" action="pengaturan.php">
-<input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+<input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
 <p><label for="kapasitas">Kapasitas lab (orang)</label><br>
 <input id="kapasitas" name="kapasitas" type="text" size="4" value="<?= e((string) $kapasitas) ?>"></p>
 <button type="submit">Simpan</button>
