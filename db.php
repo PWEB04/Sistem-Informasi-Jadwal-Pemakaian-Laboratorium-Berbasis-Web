@@ -4,7 +4,7 @@ declare(strict_types=1);
 const DB_HOST = 'sql207.infinityfree.com';
 const DB_NAME = 'if0_43761141_jadwal_lab';
 const DB_USER = 'if0_43761141';
-const DB_PASS = '5rvS90HQuE';
+const DB_PASS = '';
 
 function db(): PDO {
     static $pdo = null;
