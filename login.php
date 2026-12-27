@@ -26,8 +26,10 @@ awal("Login");
 <h2>Login</h2>
 <?php if ($pesan): ?><p class="err"><?= e($pesan) ?></p><?php endif; ?>
 <form method="post" action="login.php">
-<input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+<input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+<input id="user" name="user" autocomplete="username">
 <p><label for="user">Username</label><br><input id="user" name="user"></p>
+<input id="pass" name="pass" type="password" autocomplete="current-password">
 <p><label for="pass">Password</label><br><input id="pass" name="pass" type="password"></p>
 <button type="submit">Masuk</button>
 </form>
