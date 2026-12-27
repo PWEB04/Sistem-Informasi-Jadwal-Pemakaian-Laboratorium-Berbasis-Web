@@ -1,6 +1,6 @@
 <?php
 // Tampilan form dipakai bersama oleh tambah.php dan ubah.php
-function tampilForm(array $nilai, array $err, string $action, array $labList, array $alatList, string $tombol): void { ?>
+function tampilForm(array $nilai, array $err, string $action, array $labList, array $alatList, string $tombol): void { ?>                                                                                                                   
 <form method="post" action="<?= e($action) ?>" data-validasi novalidate>
 <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
 
@@ -11,8 +11,9 @@ function tampilForm(array $nilai, array $err, string $action, array $labList, ar
 <p><label for="lab">Lab</label><br>
 <select id="lab" name="lab">
 <option value="">-- pilih --</option>
-<?php foreach ($labList as $id => $nama): ?>
-<option value="<?= $id ?>" <?= (string) $id === (string) $nilai['lab'] ? 'selected' : '' ?>><?= e($nama) ?></option>
+<?php foreach ($alatList as $id => $nama): ?>
+<label><input type="checkbox" name="peralatan[]" value="<?= (int) $id ?>"
+<?= in_array($id, $nilai['peralatan'], true) ? 'checked' : '' ?>> <?= e($nama) ?></label>
 <?php endforeach; ?>
 </select>
 <span class="galat" data-err="lab"><?= e($err['lab'] ?? '') ?></span></p>
